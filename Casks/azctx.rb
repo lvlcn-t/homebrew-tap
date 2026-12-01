@@ -5,25 +5,21 @@ cask "azctx" do
   on_macos do
     on_arm do
       sha256 "d45166267d22453a56ab7200ca96f8a64d2848530bce5b5ee54c419e74d2986a"
-      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Darwin_arm64.tar.gz",
-        verified: "github.com/lvlcn-t/azctx/releases/download"
+      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Darwin_arm64.tar.gz"
     end
     on_intel do
       sha256 "38075a316ba624c2f5aa093fce3a04b6c4394882a77575852f5d96c592a03e5e"
-      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Darwin_x86_64.tar.gz",
-        verified: "github.com/lvlcn-t/azctx/releases/download"
+      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Darwin_x86_64.tar.gz"
     end
   end
   on_linux do
     on_arm do
       sha256 "e2adb52bcaf83265d638fb8cfac3fe8f9ba019ae1b5ef469d5e2687a4f0cf996"
-      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Linux_arm64.tar.gz",
-        verified: "github.com/lvlcn-t/azctx/releases/download"
+      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Linux_arm64.tar.gz"
     end
     on_intel do
       sha256 "1994443175b0f20c3b47aafbc76dc9882c7be08e6806373c16b58d9a9ca4d854"
-      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Linux_x86_64.tar.gz",
-        verified: "github.com/lvlcn-t/azctx/releases/download"
+      url "https://github.com/lvlcn-t/azctx/releases/download/v#{version}/azctx_Linux_x86_64.tar.gz"
     end
   end
 
@@ -43,9 +39,9 @@ cask "azctx" do
   fish_completion "completions/azctx.fish"
   zsh_completion "completions/azctx.zsh"
 
-  postflight do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/azctx"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/azctx"]
     end
   end
 
